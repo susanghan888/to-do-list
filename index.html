@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<script>if(localStorage.getItem('theme')!=='light')document.documentElement.classList.add('dark');</script>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>할 일 관리 | Todo App</title>
+
+  <meta property="og:title" content="할 일 관리 | Todo App" />
+  <meta property="og:description" content="깔끔하고 모던한 할 일 관리 웹 앱" />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '"Noto Sans KR"', 'sans-serif'],
+          },
+          colors: {
+            surface: {
+              DEFAULT: '#0a0a0f',
+              card: '#12121a',
+              elevated: '#1a1a2e',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-[#0a0a0f] dark:text-gray-200 font-sans antialiased">
+  <div class="bg-grid min-h-screen">
+
+    <!-- Header -->
+    <header class="fixed top-0 w-full bg-white/70 dark:bg-[#0a0a0f]/70 backdrop-blur-xl z-50 border-b border-slate-200/10 dark:border-white/5">
+      <div class="max-w-xl mx-auto px-4 py-4 flex items-center justify-between">
+        <a href="#" class="text-lg font-bold text-gradient">Todo.</a>
+        <button id="theme-toggle" class="p-2 rounded-lg hover:bg-slate-200 dark:hover:bg-white/10 transition-colors" aria-label="테마 변경">
+          <svg class="icon-sun hidden w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m8.66-13.66l-.71.71M4.05 19.95l-.71.71M21 12h-1M4 12H3m16.66 7.66l-.71-.71M4.05 4.05l-.71-.71M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          <svg class="icon-moon w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.005 9.005 0 0012 21a9.005 9.005 0 008.354-5.646z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <main class="max-w-xl mx-auto px-4 pt-28 pb-16">
+
+      <!-- Title -->
+      <div class="text-center mb-10">
+        <h1 class="text-4xl md:text-5xl font-extrabold text-gradient mb-3">할 일 관리</h1>
+        <p class="text-slate-500 dark:text-gray-500">오늘 해야 할 일을 관리하세요</p>
+      </div>
+
+      <!-- Input Form -->
+      <div class="glass rounded-2xl p-4 mb-6">
+        <form id="todo-form" class="flex gap-3">
+          <input
+            id="todo-input"
+            type="text"
+            placeholder="새로운 할 일을 입력하세요..."
+            class="flex-1 px-4 py-3 rounded-xl border border-slate-300 dark:border-white/10 bg-white dark:bg-white/5 text-slate-800 dark:text-gray-200 placeholder-slate-400 dark:placeholder-gray-600 transition-all duration-300"
+          />
+          <button type="submit" class="px-6 py-3 rounded-xl bg-gradient-to-r from-blue-500 to-violet-500 text-white font-medium hover:shadow-lg hover:shadow-blue-500/25 transition-all duration-300 flex-shrink-0">
+            추가
+          </button>
+        </form>
+      </div>
+
+      <!-- Filters -->
+      <div class="flex gap-2 mb-4">
+        <button class="filter-btn active px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-gray-400" data-filter="all">전체</button>
+        <button class="filter-btn px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-gray-400" data-filter="active">진행 중</button>
+        <button class="filter-btn px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-gray-400" data-filter="completed">완료</button>
+      </div>
+
+      <!-- Todo List -->
+      <div class="glass rounded-2xl overflow-hidden">
+        <ul id="todo-list">
+          <!-- JS renders items here -->
+        </ul>
+
+        <!-- Footer bar -->
+        <div id="todo-footer" class="hidden flex items-center justify-between px-5 py-3 border-t border-slate-200/10 dark:border-white/5 text-sm text-slate-500 dark:text-gray-500">
+          <span id="task-count">0개의 할 일</span>
+          <button id="clear-completed" class="hidden hover:text-red-400 transition-colors">완료 항목 삭제</button>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="text-center py-16">
+        <div class="empty-icon mb-4">
+          <svg class="w-16 h-16 mx-auto text-slate-300 dark:text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+          </svg>
+        </div>
+        <p class="text-slate-400 dark:text-gray-600 text-lg">할 일이 없습니다</p>
+        <p class="text-slate-400 dark:text-gray-600 text-sm mt-1">위 입력창에서 새로운 할 일을 추가해보세요</p>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

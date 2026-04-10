@@ -1,0 +1,152 @@
+/* Custom Properties */
+:root {
+  --color-surface: #0a0a0f;
+  --color-card: #12121a;
+  --color-elevated: #1a1a2e;
+  --color-accent: #3b82f6;
+  --color-accent-secondary: #8b5cf6;
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+html:not(.dark) .glass {
+  background: rgba(255, 255, 255, 0.7);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+/* Background grid pattern */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* Gradient text */
+.text-gradient {
+  background: linear-gradient(135deg, #60a5fa, #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Todo item enter animation */
+.todo-enter {
+  animation: todoSlideIn 0.3s ease forwards;
+}
+
+@keyframes todoSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Todo item exit animation */
+.todo-exit {
+  animation: todoSlideOut 0.3s ease forwards;
+}
+
+@keyframes todoSlideOut {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+}
+
+/* Completed task text transition */
+.todo-text {
+  transition: color 0.3s ease, text-decoration-color 0.3s ease;
+}
+
+/* Custom checkbox animation */
+.todo-toggle {
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.todo-toggle:active {
+  transform: scale(0.85);
+}
+
+/* Filter button active state */
+.filter-btn {
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.filter-btn.active {
+  color: #60a5fa;
+  background: rgba(59, 130, 246, 0.1);
+}
+
+/* Input focus glow */
+#todo-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3), 0 0 20px rgba(59, 130, 246, 0.1);
+}
+
+/* Drag and drop states */
+.todo-dragging {
+  opacity: 0.5;
+}
+
+.todo-drag-over {
+  border-top: 2px solid #3b82f6 !important;
+}
+
+/* Empty state icon pulse */
+.empty-icon {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
+
+/* Input shake animation */
+.shake {
+  animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+/* Custom scrollbar (dark mode) */
+.dark ::-webkit-scrollbar {
+  width: 8px;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #0a0a0f;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #1a1a2e;
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #2a2a3e;
+}

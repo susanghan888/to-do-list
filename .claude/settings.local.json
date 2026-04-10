@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -E \"\\\\.\\(html|css|js|json|md|png|jpg|jpeg|gif|svg\\)$\")"
+    ]
+  },
+  "outputStyle": "Explanatory"
+}
