@@ -1,0 +1,22 @@
+# OS generated files
+.DS_Store
+.DS_Store?
+Thumbs.db
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Node (if using npx serve or similar)
+node_modules/
+npm-debug.log*
+
+# Environment
+.env
+.env.local
+
+# Claude Code local settings
+.claude/
